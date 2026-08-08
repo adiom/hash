@@ -1,4 +1,0 @@
-#!/usr/bin/bash
-
-nasm -f elf64 hash.asm -o hash.o 
-gcc -no-pie -o hash hash.o 

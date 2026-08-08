@@ -1,0 +1,44 @@
+{
+  "name": "@adiom/hash",
+  "version": "0.1.0",
+  "description": "Deterministic 12-character lowercase hash for Node.js, browsers, and Next.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adiom/hash.git"
+  },
+  "main": "./dist/hash.js",
+  "types": "./dist/hash.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/hash.d.ts",
+      "require": "./dist/hash.js",
+      "default": "./dist/hash.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -p tsconfig.pkg.json",
+    "test": "make test",
+    "prepack": "pnpm run clean && pnpm run build && pnpm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "hash",
+    "nextjs",
+    "typescript",
+    "djb2"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,48 +1,32 @@
-# Prerequisites
-*.d
+# Build artifacts (do not commit the compiled binary)
+hash
+src/hash
 
-# Object files
+# Object / shared / executable outputs
 *.o
-*.ko
 *.obj
-*.elf
-
-# Linker output
-*.ilk
-*.map
-*.exp
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
+*.exe
+*.out
 *.so
 *.so.*
 *.dylib
-
-# Executables
-*.exe
-*.out
-*.app
+*.dll
+*.a
+*.lib
+*.elf
+*.hex
 *.i*86
 *.x86_64
-*.hex
 
-# Debug files
+# Debug / link
+*.d
 *.dSYM/
 *.su
 *.idb
 *.pdb
-
-# Kernel Module Compile Results
+*.map
+*.ilk
+*.exp
 *.mod*
 *.cmd
 .tmp_versions/
@@ -51,7 +35,13 @@ Module.symvers
 Mkfile.old
 dkms.conf
 
-src/hash
-hash
-*.o
-src/filename.asm
+# Precompiled headers
+*.gch
+*.pch
+
+# Node / build scratch
+node_modules/
+dist/
+
+# Editor / logs
+*.log
