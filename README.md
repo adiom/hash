@@ -22,6 +22,26 @@ does not provide cryptographic security.
 pnpm add @adiom/hash
 ```
 
+## Publishing
+
+Published to npm from GitHub Actions only, via npm **trusted publishing**
+(OIDC), so no npm token or OTP is ever needed.
+
+1. Go to the package page on npmjs.com → **Publishing and access** →
+   **Trusted publishing** → add a publisher for repository
+   `adiom/hash` and workflow file `publish.yml`.
+2. Tag a release and push it:
+   ```bash
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+   or trigger the **Publish npm package** workflow manually from the
+   Actions tab.
+3. The workflow runs `pnpm test` + `pnpm pack --dry-run`, then
+   `npm publish --access public --provenance`. npm exchanges the runner's
+   OIDC token for a short-lived publish credential; signature key is the
+   user's security key + 2FA income via the browser, and the publish
+   itself is tokenless.
+
 ## Usage
 
 ```ts

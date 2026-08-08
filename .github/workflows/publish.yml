@@ -1,0 +1,33 @@
+# Tokenless npm publish via trusted publishing (OIDC).
+# REQUIRED on npmjs.com: publish access -> Trusted publishing ->
+#   select repository "adiom/hash", workflow file "publish.yml".
+name: Publish npm package
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  npm-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm pack --dry-run
+      # npm 11.5+ exchanges the runner\'s OIDC token for a short-lived
+      # publish token. DO NOT export NODE_AUTH_TOKEN or registry-url here;
+      # setting them disables OIDC and forces an OTP prompt.
+      - name: Publish (OIDC, no token/OTP)
+        run: npm publish --access public --provenance

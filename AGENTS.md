@@ -29,6 +29,15 @@ npm pack --dry-run # inspect exactly what would be published
 assumed. `npm pack --dry-run` must contain only `package.json`, `README.md`,
 `LICENSE`, `dist/hash.js`, and `dist/hash.d.ts`.
 
+## Publishing
+
+Publication happens only from `.github/workflows/publish.yml` (trusted
+publishing / OIDC). Never add an npm token, OTP, or `--otp` step: npm 11.5+
+mints a short-lived credential from the runner's `id-token: write`. Do not add
+`registry-url` to `setup-node` or export `NODE_AUTH_TOKEN` in that workflow —
+both disable OIDC and revert publishing to a password/OTP flow. Trigger is a
+`v*` tag or manual `workflow_dispatch`.
+
 ## Package Rules
 
 - `package.json` publishes only `dist/`; do not broaden its `files` list
