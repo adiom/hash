@@ -1,6 +1,6 @@
 {
   "name": "@adiom/hash",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministic 12-character lowercase hash for Node.js, browsers, and Next.js",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
